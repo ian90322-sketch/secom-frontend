@@ -10,8 +10,8 @@ import streamlit as st
 
 
 BACKEND_URL = os.getenv(
-    "BACKEND_URL", "http://localhost:8000"
-)
+    "BACKEND_URL", ""
+).strip().rstrip("/")
 
 st.set_page_config(
     page_title="SECOM Analytics",
@@ -22,6 +22,22 @@ st.set_page_config(
 st.title("SECOM Analytics")
 st.caption(
     "Semiconductor Yield Monitoring & Process Analysis"
+)
+
+if not BACKEND_URL:
+    st.error(
+        "Backend URL is not configured. "
+        "Please set the BACKEND_URL environment variable."
+    )
+    st.stop()
+
+st.info(
+    "Upload a SECOM CSV containing a Time column, "
+    "a Pass/Fail label, and numeric process features. "
+    "The dashboard summarizes manufacturing yield, "
+    "weekly defect rates, candidate process features, "
+    "and data quality. Feature rankings are exploratory "
+    "and do not establish causal relationships."
 )
 
 st.sidebar.header("About this project")
